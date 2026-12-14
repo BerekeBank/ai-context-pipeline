@@ -12,29 +12,20 @@ ai-context-pipeline/
 │   └── brief-debit-card-limit.md
 │
 └── requirements/
-    ├── raw/
-    │   ├── documenting-problems-goals-metrics/
-    │   ├── process-gap-analysis/
-    │   ├── mapping-user-channel-services/
-    │   ├── conceptual-data-model/
-    │   ├── functional-requirements/
-    │   └── non-functional-requirements/
-    │
-    └── approved/
-        ├── documenting-problems-goals-metrics/
-        ├── process-gap-analysis/
-        ├── mapping-user-channel-services/
-        ├── conceptual-data-model/
-        ├── functional-requirements/
-        └── non-functional-requirements/
+    ├── documenting-problems-goals-metrics/
+    ├── process-gap-analysis/
+    ├── mapping-user-channel-services/
+    ├── conceptual-data-model/
+    ├── functional-requirements/
+    └── non-functional-requirements/
 ```
 
 ## Как работать с репозиторием
 
 1. Бизнес-аналитик кладёт исходный контекст по доработке в `Product vision/`.
-2. ИИ-агент берёт контекст, создаёт артефакты и кладёт их в `requirements/raw/<тип артефакта>/`.
-3. Человек проверяет артефакт. После апрува он переносится в `requirements/approved/<тип артефакта>/`.
-4. Архитекторы и их ИИ-агенты берут артефакты только из `requirements/approved/`.
+2. ИИ-агент берёт контекст, создаёт артефакты и кладёт их в `requirements/<тип артефакта>/`.
+3. Человек проверяет артефакт.
+4. Архитекторы и их ИИ-агенты берут артефакты из `requirements/<тип артефакта>/`.
 
 Изменения этого файла и создание или удаление папок записываются в `README_HISTORY.md`.
 
@@ -48,12 +39,7 @@ ai-context-pipeline/
 
 ## `requirements/` — артефакты
 
-| Папка | Что хранится |
-|---|---|
-| `raw` | Сырые артефакты: результат ИИ-агентов до апрува |
-| `approved` | Артефакты, которые человек апрувнул |
-
-Внутри обеих папок — по одной папке на каждый тип артефакта:
+Внутри — по одной папке на каждый тип артефакта:
 
 | Папка | Артефакт |
 |---|---|
