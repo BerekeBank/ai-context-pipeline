@@ -9,13 +9,13 @@ sources:
   - requirements/process-gap-analysis/to-be-debit-card-limit-v2.md
   - requirements/process-gap-analysis/process-gap-analysis-debit-card-limit-v2.md
   - requirements/mapping-user-channel-services/user-channel-service-debit-card-limit.md
-  - requirements/conceptual-data-model/cdm-debit-cards-description.md
+  - requirements/conceptual-data-model/cdm-debit-card-limit-v1-description.md
   - requirements/documenting-problems-goals-metrics/problems-goals-metrics-debit-card-limit.md
 ---
 
 # Продукт: Дебетовые карты — лимит карт и карта супруга
 
-Сокращения в колонке «Источник»: TO-BE — `to-be-debit-card-limit-v2.md`; GAP — `process-gap-analysis-debit-card-limit-v2.md`; UCS — `user-channel-service-debit-card-limit.md`; CDM — `cdm-debit-cards-description.md`; PGM — `problems-goals-metrics-debit-card-limit.md`; «Ответ инженера, в. N» — ответ инженера от 15.12.2026 на вопрос N первой выдачи; «Ответ инженера, 2-й круг, в. N» — ответ на вопрос N второй выдачи; «Ответ инженера, 3-й круг» — согласие с предложением по тексту для владельца счёта (вопрос 1 третьей выдачи); «Ответ инженера, 4-й круг, в. N» — ответ на вопрос N четвёртой выдачи; «Ответ инженера, 5-й круг» — ответ на единственный вопрос пятой выдачи; «Ответ инженера, 6-й круг» — ответ на вопрос по TO-BE Q-12; «Ответ инженера, 7-й круг» — ответ на вопрос о счёте для следующих карт супруга.
+Сокращения в колонке «Источник»: TO-BE — `to-be-debit-card-limit-v2.md`; GAP — `process-gap-analysis-debit-card-limit-v2.md`; UCS — `user-channel-service-debit-card-limit.md`; CDM — `cdm-debit-card-limit-v1-description.md`; PGM — `problems-goals-metrics-debit-card-limit.md`; «Ответ инженера, в. N» — ответ инженера от 15.12.2026 на вопрос N первой выдачи; «Ответ инженера, 2-й круг, в. N» — ответ на вопрос N второй выдачи; «Ответ инженера, 3-й круг» — согласие с предложением по тексту для владельца счёта (вопрос 1 третьей выдачи); «Ответ инженера, 4-й круг, в. N» — ответ на вопрос N четвёртой выдачи; «Ответ инженера, 5-й круг» — ответ на единственный вопрос пятой выдачи; «Ответ инженера, 6-й круг» — ответ на вопрос по TO-BE Q-12; «Ответ инженера, 7-й круг» — ответ на вопрос о счёте для следующих карт супруга.
 
 Названия сущностей — по CDM (CDM — источник истины, ответ инженера, в. 16).
 
