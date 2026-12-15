@@ -5,7 +5,7 @@ version: 2
 date: 2026-12-15
 sources:
   - "Product vision/brief-debit-card-limit.md"
-  - requirements/conceptual-data-model/cdm-debit-cards-description.md
+  - requirements/conceptual-data-model/cdm-debit-card-limit-v1-description.md
 depends_on:
   - requirements/process-gap-analysis/as-is-debit-card-limit-v1.md
   - requirements/documenting-problems-goals-metrics/problems-goals-metrics-debit-card-limit.md
