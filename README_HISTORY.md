@@ -13,6 +13,7 @@
 | 2026-12-14 | kagdindmitry | `README.md`: в древо «Структура» добавлена папка `Product vision/` с файлом `brief-debit-card-limit.md`; создан новый раздел «`Product vision/` — исходный контекст продукта» |
 | 2026-12-14 | kagdindmitry | `README.md`, строка статуса.<br>Было: «**Статус:** создана структура папок и добавлен тестовый бриф. Скиллов и требований пока нет, в пустых папках лежит `.gitkeep`.»<br>Стало: «**Статус:** создана структура папок и добавлен тестовый бриф. Загружены архивы двух скиллов: `documenting-problems-goals-metrics` и `mapping-user-channel-services`. Остальных скиллов и требований пока нет, в пустых папках лежит `.gitkeep`.» |
 | 2026-12-14 | kagdindmitry | Удалены папки: `requirements/raw/` и `requirements/approved/`; новые папки прямо в `requirements/`: `documenting-problems-goals-metrics/`, `process-gap-analysis/`, `mapping-user-channel-services/`, `conceptual-data-model/`, `functional-requirements/`, `non-functional-requirements/` (файлы из `raw/` перенесены туда). `README.md`: обновлены древо «Структура», пункты 2–4 раздела «Как работать с репозиторием» и раздел «`requirements/`» — убрана таблица `raw` / `approved`, «Внутри обеих папок» заменено на «Внутри» |
+| 2026-12-15 | BekzatBekturgan | `README.md`: создан раздел «Как добавить артефакт: ветка, pull request, имя файла» (ветка и PR на каждый артефакт, имя файла и версии, префиксы по папкам) |
 ## Инструкция для ИИ-агентов
 
 Прочитай этот раздел, прежде чем менять репозиторий. Если твоё изменение подходит под правила ниже, добавь в таблицу одну строку.
