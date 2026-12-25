@@ -7,9 +7,9 @@ sources:
   - Product vision/brief-debit-card-limit.md
 depends_on:
   - requirements/process-gap-analysis/as-is-debit-card-limit-v1.md
-  - requirements/documenting-problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md
-  - requirements/conceptual-data-model/cdm-debit-card-limit-v1.puml
-  - requirements/conceptual-data-model/cdm-debit-card-limit-v1-description.md
+  - requirements/problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md
+  - requirements/conceptual-data-model/conceptual-data-model-debit-card-limit-v1.puml
+  - requirements/conceptual-data-model/conceptual-data-model-debit-card-limit-v1-description.md
 assumptions:
   - id: A-01
     text: "Отказ по лимиту в интернет-банке и в отделении передаёт тот же смысл, что в приложении: «У вас уже 4 карты, это максимум», список карт и пояснение, что заблокированную карту можно закрыть. Бриф говорит «как в приложении» только про интернет-банк (разд. 3), для отделения — «блокирующее сообщение и список карт», пояснение про заблокированную карту — только как общее требование (разд. 2, 00:12)."

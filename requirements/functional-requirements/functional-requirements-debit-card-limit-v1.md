@@ -9,15 +9,15 @@ sources:
   - requirements/process-gap-analysis/to-be-debit-card-limit-v1.md
   - requirements/process-gap-analysis/process-gap-analysis-debit-card-limit-v1.md
   - requirements/process-gap-analysis/as-is-debit-card-limit-v1.md
-  - requirements/mapping-user-channel-services/user-channel-service-debit-card-limit-v1.md
-  - requirements/conceptual-data-model/cdm-debit-card-limit-v1.puml
-  - requirements/conceptual-data-model/cdm-debit-card-limit-v1-description.md
-  - requirements/documenting-problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md
+  - requirements/user-channel-service/user-channel-service-debit-card-limit-v1.md
+  - requirements/conceptual-data-model/conceptual-data-model-debit-card-limit-v1.puml
+  - requirements/conceptual-data-model/conceptual-data-model-debit-card-limit-v1-description.md
+  - requirements/problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md
 ---
 
 # Продукт: Дебетовые карты — лимит карт на держателя и карта супругу
 
-Сокращения в колонке «Источник»: TO-BE — `requirements/process-gap-analysis/to-be-debit-card-limit-v1.md`; GAP — `requirements/process-gap-analysis/process-gap-analysis-debit-card-limit-v1.md`; UCS — `requirements/mapping-user-channel-services/user-channel-service-debit-card-limit-v1.md`; CDM — `requirements/conceptual-data-model/cdm-debit-card-limit-v1-description.md` (диаграмма `cdm-debit-card-limit-v1.puml`); PGM — `requirements/documenting-problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md`. AS-IS (`requirements/process-gap-analysis/as-is-debit-card-limit-v1.md`) использован только для сверки «что было»; функций из него не взято. Ответов инженера в этой версии нет: артефакт собран в пакетном режиме, вопросы — в блоке 3.
+Сокращения в колонке «Источник»: TO-BE — `requirements/process-gap-analysis/to-be-debit-card-limit-v1.md`; GAP — `requirements/process-gap-analysis/process-gap-analysis-debit-card-limit-v1.md`; UCS — `requirements/user-channel-service/user-channel-service-debit-card-limit-v1.md`; CDM — `requirements/conceptual-data-model/conceptual-data-model-debit-card-limit-v1-description.md` (диаграмма `conceptual-data-model-debit-card-limit-v1.puml`); PGM — `requirements/problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md`. AS-IS (`requirements/process-gap-analysis/as-is-debit-card-limit-v1.md`) использован только для сверки «что было»; функций из него не взято. Ответов инженера в этой версии нет: артефакт собран в пакетном режиме, вопросы — в блоке 3.
 
 Названия сущностей — по CDM: Клиент, Текущий счёт, Карта, Смена статуса карты, Привязка супруга, Запрос на карту супруга, Отказ в выпуске карты. Роли «владелец счёта», «держатель», «супруг» — роли сущности «Клиент».
 

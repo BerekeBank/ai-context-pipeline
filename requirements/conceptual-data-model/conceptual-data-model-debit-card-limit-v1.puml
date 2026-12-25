@@ -1,4 +1,4 @@
-@startuml cdm-debit-card-limit-v1
+@startuml conceptual-data-model-debit-card-limit-v1
 ' Conceptual Data Model: Лимит дебетовых карт и карта супруга
 ' Источник: бриф Product vision/brief-debit-card-limit.md (материалы БА от 18.11–01.12.2026), 2026-12-15
 ' Уровень: концептуальный (без атрибутов, ключей и технических деталей)
