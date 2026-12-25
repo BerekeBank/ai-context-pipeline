@@ -16,6 +16,7 @@
 | 2026-12-25 | BekzatBekturgan | Новые папки: `elicitation docs/debit-card-limit/`, `requirements/glossary/`, `requirements/business-process-registry/`, `requirements/stakeholder-matrix/`, `requirements/business-rules/`, `requirements/process-steps/`, `requirements/use-case-diagram/`, `requirements/user-personas/`; переименованы папки: `requirements/documenting-problems-goals-metrics/` → `requirements/problems-goals-metrics/`, `requirements/mapping-user-channel-services/` → `requirements/user-channel-service/`; `README.md`: обновлены вступление, строка статуса, древо «Структура», разделы «Как работать с репозиторием» и «`requirements/`», добавлено предупреждение о публичном доступе, создан раздел «`elicitation docs/`» |
 | 2026-12-25 | BekzatBekturgan | Удалены папки: `Product vision/`, `elicitation docs/debit-card-limit/`; `README.md`: обновлены строка статуса, древо «Структура», разделы «Как работать с репозиторием», «`elicitation docs/`» и «`requirements/`», удалён раздел «`Product vision/` — исходный контекст продукта» |
 | 2026-12-25 | BekzatBekturgan | Новая папка: `elicitation docs/partial-early-repayment/` |
+| 2026-12-25 | BekzatBekturgan | `README.md`: обновлены строка статуса, пример кода продукта в разделе «Как работать с репозиторием» и строка `functional-requirements` в разделе «`requirements/`»: добавлен файл вопросов |
 
 ## Инструкция для ИИ-агентов
 
