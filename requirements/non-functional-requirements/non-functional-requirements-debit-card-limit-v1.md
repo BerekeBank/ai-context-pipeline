@@ -6,13 +6,13 @@ date: 2026-12-16
 sources:
   - Product vision/brief-debit-card-limit.md
 depends_on:
-  - requirements/documenting-problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md
-  - requirements/conceptual-data-model/cdm-debit-card-limit-v1.puml
-  - requirements/conceptual-data-model/cdm-debit-card-limit-v1-description.md
+  - requirements/problems-goals-metrics/problems-goals-metrics-debit-card-limit-v1.md
+  - requirements/conceptual-data-model/conceptual-data-model-debit-card-limit-v1.puml
+  - requirements/conceptual-data-model/conceptual-data-model-debit-card-limit-v1-description.md
   - requirements/process-gap-analysis/as-is-debit-card-limit-v1.md
   - requirements/process-gap-analysis/to-be-debit-card-limit-v1.md
   - requirements/process-gap-analysis/process-gap-analysis-debit-card-limit-v1.md
-  - requirements/mapping-user-channel-services/user-channel-service-debit-card-limit-v1.md
+  - requirements/user-channel-service/user-channel-service-debit-card-limit-v1.md
 criticality_class: критичный
 assumptions:
   - id: A-01
