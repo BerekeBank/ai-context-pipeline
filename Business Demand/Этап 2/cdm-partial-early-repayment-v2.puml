@@ -1,0 +1,93 @@
+@startuml cdm-partial-early-repayment
+' Conceptual Data Model: Частичное досрочное погашение кредита «Простой»
+' Источник: контекст от Product Builder (глоссарий без правил и статусов, документы 01–10), 2026-12-23
+' Уровень: концептуальный (без атрибутов, ключей и технических деталей)
+' Допущения:
+'   1. У текущего счёта, привязанного к кредиту, один владелец
+'   2. Плановый платёж принадлежит одному графику платежей
+'   3. Один представитель клиента может подать несколько заявок на ЧДП
+' Правило: каждую заявку на ЧДП подаёт либо клиент, либо представитель клиента
+
+!theme plain
+hide circle
+hide empty members
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam nodesep 80
+skinparam ranksep 90
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 14
+skinparam ArrowColor #2B2B2B
+skinparam ArrowThickness 1.3
+skinparam entity {
+  BorderColor #2B2B2B
+  BackgroundColor #D5F5EE
+  FontStyle bold
+}
+' Сущности-события — голубым, основные — мятным
+skinparam entity<<event>> {
+  BackgroundColor #D3E5FA
+}
+
+title Частичное досрочное погашение (ЧДП) кредита «Простой» — концептуальная модель данных
+
+entity "Проверка комплаенса" as compliance_check <<event>> {
+  Проверка обращения за ЧДП на отмывание денег
+}
+entity "Сотрудник комплаенса" as compliance_officer {
+  Сотрудник банка, который проводит проверку
+}
+entity "Клиент" as customer {
+  На него оформлен незакрытый кредит «Простой»
+}
+entity "Представитель клиента" as customer_representative {
+  Человек, который действует за клиента по доверенности
+}
+entity "Текущий счёт, привязанный к кредиту" as current_account {
+  Счёт клиента для расчётов по кредиту «Простой»
+}
+entity "Кредит «Простой»" as loan {
+  Потребительский кредит без залога и поручителей
+}
+entity "График платежей" as payment_schedule {
+  Перечень плановых платежей по кредиту «Простой»
+}
+entity "Плановый платёж" as scheduled_payment {
+  Регулярный ежемесячный платёж по кредиту «Простой»
+}
+entity "Заявка на ЧДП" as repayment_request <<event>> {
+  Обращение в банк за ЧДП, созданное в системе банка
+}
+entity "Списание по заявке на ЧДП" as request_debit <<event>> {
+  Снятие суммы ЧДП со счёта клиента
+}
+entity "Уведомление" as notification <<event>> {
+  Сообщение банка клиенту по заявке на ЧДП
+}
+entity "Запись журнала действий" as action_record <<event>> {
+  Запись о действии с заявкой на ЧДП
+}
+
+customer ||--|{ loan : "погашает"
+customer ||--|{ current_account : "владеет"
+current_account ||--|{ loan : "используется для расчётов по"
+loan ||--|{ payment_schedule : "погашается по"
+payment_schedule ||--|{ scheduled_payment : "состоит из"
+repayment_request ||--o| compliance_check : "проходит"
+compliance_officer ||--o{ compliance_check : "проводит"
+customer |o--o{ repayment_request : "подаёт"
+customer_representative |o--o{ repayment_request : "подаёт за клиента"
+repayment_request }o--|| loan : "относится к"
+repayment_request |o--o| payment_schedule : "создаёт при исполнении"
+repayment_request ||--o| request_debit : "исполняется через"
+request_debit }o--|| current_account : "производится с"
+repayment_request ||--o{ notification : "сопровождается"
+customer ||--o{ notification : "получает"
+repayment_request ||--|{ action_record : "фиксируется в"
+
+legend right
+  || ровно один   |o ноль или один
+  }| один или много   }o ноль или много
+endlegend
+@enduml

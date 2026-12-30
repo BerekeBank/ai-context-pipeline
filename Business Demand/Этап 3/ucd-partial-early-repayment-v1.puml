@@ -1,0 +1,56 @@
+@startuml ucd-partial-early-repayment-v1
+!pragma layout smetana
+left to right direction
+skinparam dpi 160
+skinparam nodesep 45
+skinparam ranksep 70
+skinparam actorStyle awesome
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+' Актёры-люди (слева)
+actor "Клиент" as client
+actor "Кредитный специалист" as credit_spec
+actor "Оператор контакт-центра" as operator
+actor "Сотрудник комплаенса" as compliance
+actor "Специалист сопровождения\nкредитов" as support_spec
+
+' Граница системы
+rectangle "Система" {
+  usecase "Расчёт ЧДП" as uc_calc #FFF4CC;line.dashed
+  usecase "Оформление ЧДП" as uc_apply
+  usecase "Получение графика платежей" as uc_schedule
+  usecase "Информирование о статусе\nзаявки на ЧДП" as uc_status #FFF4CC;line.dashed
+  usecase "Передача документов\nо происхождении денег\nв комплаенс" as uc_docs #FFF4CC;line.dashed
+  usecase "Проверка комплаенса" as uc_check #FFF4CC;line.dashed
+  usecase "Разбор сбойных заявок\nна ЧДП" as uc_failed #FFF4CC;line.dashed
+}
+
+client -- uc_calc
+client -- uc_apply
+client -- uc_schedule
+client -- uc_status
+credit_spec -- uc_calc
+credit_spec -- uc_apply
+credit_spec -- uc_schedule
+credit_spec -- uc_status
+credit_spec -- uc_docs
+operator -- uc_status
+compliance --- uc_check
+support_spec --- uc_failed
+uc_apply <.. uc_check : <<extend>>\nзаявка крупная
+uc_apply <.. uc_failed : <<extend>>\nграфик не пересчитан
+uc_apply <.. uc_docs : <<extend>>\nклиент принёс документы\nпосле отказа комплаенса
+
+legend right
+  |= Вид |= Статус |
+  | <back:#FFFFFF> сплошной контур </back> | есть |
+  | <back:#FFF4CC> пунктирный контур </back> | планируется |
+endlegend
+@enduml
