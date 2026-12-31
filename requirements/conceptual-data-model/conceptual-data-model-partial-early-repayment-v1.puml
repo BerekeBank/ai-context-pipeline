@@ -1,0 +1,116 @@
+@startuml conceptual-data-model-partial-early-repayment-v1
+' Концептуальная модель данных: Частичное досрочное погашение кредита «Простой»
+' Источник: elicitation docs/partial-early-repayment, бизнес-правила v2, глоссарий v4, ответы аналитика, 2026-12-31
+' Уровень: концептуальный (без атрибутов, ключей и технических деталей)
+' Допущения:
+'   1. Модель описывает кредит, пока он не закрыт: после закрытия кредита человек по глоссарию уже не клиент. Кредитный договор отдельно не показан: одному кредиту соответствует один договор.
+'   2. Заявку в отделении вводит один кредитный специалист. У кредитного специалиста, сотрудника комплаенса и специалиста сопровождения кредитов может ещё не быть ни одной заявки или проверки.
+
+!theme plain
+hide circle
+hide empty members
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam nodesep 80
+skinparam ranksep 90
+skinparam wrapWidth 280
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 14
+skinparam ArrowColor #2B2B2B
+skinparam ArrowThickness 1.3
+skinparam entity {
+  BorderColor #2B2B2B
+  BackgroundColor #D5F5EE
+  FontStyle bold
+}
+' Сущности-события — голубым, основные — мятным
+skinparam entity<<event>> {
+  BackgroundColor #D3E5FA
+}
+
+title Частичное досрочное погашение кредита «Простой» — концептуальная модель данных
+
+package "Клиент и представитель" {
+  entity "Клиент" as customer {
+    Человек, на которого оформлен незакрытый кредит «Простой».
+  }
+  entity "Представитель клиента" as customer_representative {
+    Человек, который действует за клиента по доверенности.
+  }
+}
+
+package "Кредит и график" {
+  entity "Кредит «Простой»" as loan {
+    Потребительский кредит, который банк выдаёт наличными без залога и поручителей.
+  }
+  entity "Текущий счёт, привязанный к кредиту" as linked_account {
+    Счёт клиента, который он выбрал при выдаче кредита «Простой» для списания плановых платежей.
+  }
+  entity "График платежей" as payment_schedule {
+    Перечень плановых платежей по кредиту «Простой» с их датами и размером.
+  }
+  entity "Плановый платёж" as scheduled_payment {
+    Ежемесячный платёж по кредиту «Простой», предусмотренный графиком платежей.
+  }
+}
+
+package "Заявка и исполнение" {
+  entity "Заявка на ЧДП" as prepayment_request <<event>> {
+    Просьба провести ЧДП, созданная в системе банка. Отличается от заявления на ЧДП, которое пишут на бумажном бланке.
+  }
+  entity "Одноразовый код" as one_time_code <<event>> {
+    Код из SMS, которым клиент подтверждает заявку на ЧДП в мобильном приложении.
+  }
+  entity "Списание по заявке на ЧДП" as debit <<event>> {
+    Снятие суммы ЧДП со счёта клиента.
+  }
+  entity "Проверка комплаенса" as compliance_check <<event>> {
+    Процесс, в котором банк рассматривает заявку на ЧДП или заявление на ЧДП с точки зрения противодействия отмыванию денег. В модели данных – проверка одной крупной заявки на ЧДП и её решение: одобрена или отклонена.
+  }
+  entity "Уведомление" as customer_notification <<event>> {
+    Сообщение банка клиенту по заявке на ЧДП.
+  }
+  entity "Запись журнала действий" as action_record <<event>> {
+    Сведения об одном действии с заявкой на ЧДП: кто, когда и из какого канала его выполнил.
+  }
+}
+
+package "Сотрудники банка" {
+  entity "Кредитный специалист" as loan_officer {
+    Сотрудник банка, который обслуживает клиентов в отделении.
+  }
+  entity "Сотрудник комплаенса" as compliance_officer {
+    Сотрудник банка, который проводит проверку комплаенса.
+  }
+  entity "Специалист сопровождения кредитов" as loan_support_specialist {
+    Сотрудник отдела сопровождения кредитов.
+  }
+}
+
+loan }|--|| customer : "оформлен на"
+customer ||--|{ linked_account : "владеет"
+loan }|--|| linked_account : "привязан к"
+loan ||--|{ payment_schedule : "погашается по"
+payment_schedule ||--|{ scheduled_payment : "состоит из"
+customer_representative }o--|{ customer : "действует за"
+customer |o--o{ prepayment_request : "подаёт"
+customer_representative |o--o{ prepayment_request : "подаёт"
+loan_officer |o--o{ prepayment_request : "вводит"
+prepayment_request }o--|| loan : "относится к"
+prepayment_request ||--o{ one_time_code : "подтверждается с помощью"
+prepayment_request ||--o| compliance_check : "проходит"
+compliance_officer ||--o{ compliance_check : "проводит"
+prepayment_request ||--o| debit : "исполняется через"
+debit }o--|| linked_account : "производится с"
+prepayment_request |o--o| payment_schedule : "создаёт"
+customer_notification }o--|| prepayment_request : "сообщает о"
+customer_notification }o--|| customer : "отправляется"
+action_record }|--|| prepayment_request : "фиксирует действие с"
+loan_support_specialist }o--o{ prepayment_request : "разбирает"
+
+legend right
+  || ровно один   |o ноль или один
+  }| один или много   }o ноль или много
+endlegend
+@enduml
