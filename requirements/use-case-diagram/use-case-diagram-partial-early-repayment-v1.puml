@@ -1,0 +1,76 @@
+@startuml use-case-diagram-partial-early-repayment-v1
+!pragma layout smetana
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+' Актёры-люди (слева)
+actor "Клиент" as client
+actor "Кредитный специалист" as credit_specialist
+actor "Оператор контакт-центра" as operator
+actor "Сотрудник комплаенса" as compliance
+actor "Специалист сопровождения кредитов" as support
+
+' Граница системы
+rectangle "Частичное досрочное погашение кредита «Простой»" {
+  usecase "Просмотр графика платежей" as uc_schedule
+  usecase "Скачивание графика\nплатежей в PDF" as uc_pdf #FFF4CC;line.dashed
+  usecase "Расчёт ЧДП" as uc_calc #FFF4CC;line.dashed
+  usecase "Оформление ЧДП" as uc_apply #FFF4CC;line.dashed
+  usecase "Отмена заявки на ЧДП" as uc_cancel #FFF4CC;line.dashed
+  usecase "Просмотр статуса\nзаявки на ЧДП" as uc_status #FFF4CC;line.dashed
+  usecase "Выдача графика платежей" as uc_issue
+  usecase "Проверка комплаенса" as uc_check #FFF4CC;line.dashed
+  usecase "Разбор сбойных\nзаявок на ЧДП" as uc_failed #FFF4CC;line.dashed
+  usecase "Ручная обработка\nзаявлений на ЧДП" as uc_manual
+  note bottom of uc_manual : После запуска исчезнет
+}
+
+' Актёры-системы (справа)
+actor "АБС" as abs <<система>>
+actor "Кредитный модуль" as credit_module <<система>>
+actor "Сервис уведомлений" as notifications <<система>>
+actor "Электронный архив" as archive <<система>>
+
+client -- uc_schedule
+client -- uc_pdf
+client -- uc_calc
+client -- uc_apply
+client -- uc_cancel
+client -- uc_status
+credit_specialist -- uc_calc
+credit_specialist -- uc_apply
+credit_specialist -- uc_cancel
+credit_specialist -- uc_status
+credit_specialist -- uc_issue
+operator -- uc_status
+compliance -- uc_check
+support -- uc_failed
+support -- uc_manual
+
+uc_calc -- credit_module
+uc_apply -- abs
+uc_apply -- credit_module
+uc_apply -- notifications
+uc_apply -- archive
+uc_failed -- credit_module
+uc_failed -- notifications
+uc_failed -- archive
+uc_manual -- credit_module
+
+uc_pdf .> uc_schedule : <<extend>>
+uc_check .> uc_apply : <<extend>>
+
+legend right
+  |= Вид |= Статус |
+  | <back:#FFFFFF> сплошной контур </back> | есть |
+  | <back:#FFF4CC> пунктирный контур </back> | планируется |
+endlegend
+@enduml
